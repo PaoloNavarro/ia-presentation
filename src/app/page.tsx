@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Icebreaker from '@/components/Icebreaker';
 import Introduction from '@/components/Introduction';
 import Reflection from '@/components/Reflection';
+import SongActivity from '@/components/SongActivity';
+import VideoActivity from '@/components/VideoActivity';
 import Workshop from '@/components/Workshop';
 import Presentation from '@/components/presentation';
 import Navigation from '@/components/Navigation';
@@ -15,10 +17,12 @@ import toast from 'react-hot-toast';
 
 const sections = [
   { component: Presentation, title: 'Inicio', duration: '10 min' },
+  { component: VideoActivity, title: 'Actividad Positiva', duration: '5 min' },
   { component: Icebreaker, title: 'Rompehielos', duration: '5-10 min' },
   { component: Introduction, title: 'Introducción', duration: '10 min' },
   { component: Workshop, title: 'Desarrollo del Taller', duration: '30-45 min' },
   { component: Reflection, title: 'Reflexión y Cierre', duration: '10 min' },
+  { component: SongActivity, title: 'Ejercicio Final', duration: '10 min' },
 
 ];
 
