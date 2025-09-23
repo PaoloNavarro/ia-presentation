@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMessageCircle, FiImage, FiMusic, FiFastForward, FiGlobe, FiPlay, FiRotateCcw } from 'react-icons/fi';
+import { FiMessageCircle, FiImage, FiMusic, FiFastForward, FiPlay, FiRotateCcw } from 'react-icons/fi';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 
@@ -126,7 +126,7 @@ const Workshop = () => {
 
   const availableBlocks = promptTemplates[selectedPrompt].blocks;
 
-  const handleDragStart = (e: any, item: {text: string, explanation: string}) => {
+  const handleDragStart = (e: React.DragEvent, item: {text: string, explanation: string}) => {
     setDraggedItem(item.text);
   };
 
@@ -267,53 +267,62 @@ const Workshop = () => {
             <div className="space-y-6">
               <div className="bg-blue-900 p-6 rounded-lg">
                 <h4 className="text-xl font-bold mb-4 text-blue-400">🤖 ¿Qué es un Prompt?</h4>
-                <p className="text-left mb-4">
-                  Un prompt es la instrucción que le das a la Inteligencia Artificial para que sepa exactamente qué hacer. Es como darle una receta clara a un chef: si eres específico, obtendrás mejores resultados.
-                </p>
+                  <p className="text-left mb-4">
+                    Un prompt es la instrucción que le das a la Inteligencia Artificial para que sepa exactamente qué hacer. 
+                    Es como darle una receta clara a un chef: si eres específico, obtendrás mejores resultados.
+                  </p>
                 <div className="bg-black/30 p-4 rounded-lg">
                   <h5 className="text-lg font-bold mb-2 text-green-400">💡 Ejemplo simple:</h5>
-                  <p className="text-white mb-2"><strong>Prompt malo:</strong> "Escribe algo"</p>
-                  <p className="text-white"><strong>Prompt bueno:</strong> "Escribe un poema de 4 versos sobre la naturaleza, en estilo romántico, para niños de 8 años"</p>
+                       <p className="text-white mb-2">
+                    <strong>Prompt malo:</strong> &quot;Escribe algo&quot;
+                  </p>
+                  <p className="text-white">
+                    <strong>Prompt bueno:</strong> &quot;Escribe un poema de 4 versos sobre la naturaleza, en estilo romántico, para niños de 8 años&quot;
+                  </p>
+
                 </div>
               </div>
 
-              <div className="bg-purple-900 p-6 rounded-lg">
-                <h4 className="text-xl font-bold mb-4 text-purple-400">🎯 Elementos clave de un buen prompt:</h4>
-                <ul className="text-left space-y-2">
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                    <strong>ACCIÓN:</strong> Qué quieres que haga la IA (crear, explicar, analizar, etc.)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                    <strong>CONTEXTO:</strong> Información de fondo (ubicación, tiempo, situación específica)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-yellow-500 rounded-full"></span>
-                    <strong>CONDICIÓN:</strong> Restricciones o parámetros específicos (presupuesto, límites, requisitos)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-                    <strong>PÚBLICO:</strong> Para quién va dirigido (edad, nivel, características)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-                    <strong>FORMATO:</strong> Cómo quieres que se presente (lista, tabla, párrafo, etc.)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-cyan-500 rounded-full"></span>
-                    <strong>DETALLE:</strong> Nivel de profundidad y organización (ej: "detallado por meses", "con ejemplos")
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-pink-500 rounded-full"></span>
-                    <strong>ELEMENTOS:</strong> Componentes adicionales a incluir (ej: "incluyendo emergencias", "con gráficos")
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
-                    <strong>INFORMACIÓN:</strong> Tipo de datos o conocimientos adicionales (ej: "consejos prácticos", "datos actualizados")
-                  </li>
-                </ul>
-              </div>
+          <div className="bg-purple-900 p-6 rounded-lg">
+              <h4 className="text-xl font-bold mb-4 text-purple-400">
+                🎯 Elementos clave de un buen prompt:
+              </h4>
+              <ul className="text-left space-y-2">
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                  <strong>ACCIÓN:</strong> Qué quieres que haga la IA (crear, explicar, analizar, etc.)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                  <strong>CONTEXTO:</strong> Información de fondo (ubicación, tiempo, situación específica)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                  <strong>CONDICIÓN:</strong> Restricciones o parámetros específicos (presupuesto, límites, requisitos)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                  <strong>PÚBLICO:</strong> Para quién va dirigido (edad, nivel, características)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
+                  <strong>FORMATO:</strong> Cómo quieres que se presente (lista, tabla, párrafo, etc.)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-cyan-500 rounded-full"></span>
+                  <strong>DETALLE:</strong> Nivel de profundidad y organización (ej: &quot;detallado por meses&quot;, &quot;con ejemplos&quot;)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-pink-500 rounded-full"></span>
+                  <strong>ELEMENTOS:</strong> Componentes adicionales a incluir (ej: &quot;incluyendo emergencias&quot;, &quot;con gráficos&quot;)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                  <strong>INFORMACIÓN:</strong> Tipo de datos o conocimientos adicionales (ej: &quot;consejos prácticos&quot;, &quot;datos actualizados&quot;)
+                </li>
+              </ul>
+            </div>
+
 
               <div className="bg-gradient-to-r from-purple-900 to-blue-900 p-6 rounded-lg">
                 <h4 className="text-xl font-bold mb-4">🧪 Practica con prompts:</h4>
@@ -414,7 +423,7 @@ const Workshop = () => {
                       <motion.div
                         key={index}
                         draggable
-                        onDragStart={(e) => handleDragStart(e, block)}
+                        onDragStart={(e) => handleDragStart(e as unknown as React.DragEvent, block)}
                         className="bg-blue-600 text-white px-3 py-1 rounded-full cursor-move hover:bg-blue-700 select-none"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}

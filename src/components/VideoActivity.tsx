@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FiPlay } from 'react-icons/fi';
 
 const VideoActivity = () => {
   return (
